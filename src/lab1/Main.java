@@ -6,13 +6,13 @@ public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        System.out.print("Введите имя героя: ");
+        System.out.print("name: ");
         String name = scanner.nextLine();
 
         Hero hero = new Hero(name, new WalkStrategy());
 
         while (true) {
-            System.out.print("Выберите способ перемещения (walk/horse/fly/exit): ");
+            System.out.print("(walk/horse/fly/exit): ");
             String choice = scanner.nextLine().trim().toLowerCase();
 
             if (choice.equals("exit")) break;
@@ -22,14 +22,14 @@ public class Main {
                 case "horse" -> hero.setStrategy(new HorseStrategy());
                 case "fly" -> hero.setStrategy(new FlyStrategy());
                 default -> {
-                    System.out.println("Неизвестный способ: " + choice);
+                    System.out.println("???: " + choice);
                     continue;
                 }
             }
 
-            System.out.print("Откуда: ");
+            System.out.print("from: ");
             String from = scanner.nextLine();
-            System.out.print("Куда: ");
+            System.out.print("to: ");
             String to = scanner.nextLine();
 
             hero.move(from, to);
